@@ -1,1 +1,94 @@
 Welcome to the linux-vn-manager-lvnm wiki!
+
+## How to use
+
+ 1. **Runners tab**: Download a runner
+    - Sub tab for proton runners from steam folder **~/.local/share/Steam/compatibilitytools.d/.** Can add proton-ge runners downloaded from GloriousEggroll github.
+    - Sub tab for wine runners, they are stored in **~/.local/share/lvnm/runners/wine/.** Can add normal amd64 and wow64 builds from Kron4ek github
+    - Delete selected: Perma remove it from disk, there is a confirm window.
+    - To the right of every runner there will be a list of prefixes currently using it.
+ 2. **Prefixex tab**: Make a prefix with the runners availables
+    - To the right of every prefix there will be a list of games currently using it.
+    - Buttons:
+        - **Create a prefix**: Create a new prefix
+            <ul>
+            <li>Name: Add a identificate name, example: protonge10.25_wmp11_quartz.</li>
+            <li>Path: locked field, will be stored in ~/.local/share/lvnm/prefixes/ with the name given.</li>
+            <li>Runner: Select a runner from all the installed runners.</li>
+            <li>Symlink fonts into prefix: Makes a symlink of the all the fonts folder configured in Settings into the new prefix.</li>
+            <li>DPI: Automatically sets DPI for prefix based on monitor resolution, useful for old low resolution installers and maybe some games.</li>
+            <li>Wayland driver: To activate wayland native driver at regedit level, useful for wine runners that do not have the environment variable to enable it. Do not recommended since it breaks fullscreen even harder in a lot of older VNs, but maybe useful for some cases like installers or editing winecfg. </li>
+            <li>Codecs: Install custom codecs into the prefix from https://www.vnwiki.xyz/linux/special-codecs.html </li>
+            <li>Winetricks: Install winetricks. There are some preconfigured here: https://github.com/uunniiblog/linux-vn-manager-lvnm/blob/main/lvnm/config.py in WINETRICKS_LIST. There is a text field to also install any extra winetricks you want. </li>
+            <li> 32 bit prefix: Only available with wine builds that are not wow64. There isn't really much utility to it nowdays though. </li>
+            </ul>
+        - **Edit prefix**: Basically same options. Can't remove codecs, winetricks or fonts installed already.
+        - **Delete prefix**: Perma delete a prefix, there is a confirm window.
+        - **Utility buttons**:
+            <ul>
+            <li>Regedit: Opens windows registry for the prefix.</li>
+            <li>Winecfg: Opens Wine configuration window for the prefix.</li>
+            <li>Winefile: Opens Wine file explorer for the prefix. </li>
+            <li>wineboot cmd: Opens windows cmd terminal inside the prefix.</li>
+            <li>Bash: Opens linux terminal with wine/proton path and WINEPREFIX env variables preloaded at prefix folder. Useful to test stuff. Inherits global environment variables. Added $RUN_GAME with the path to the wine/proton runner of the prefix. </li> 
+            </ul>
+            All utility options are also available from the game tab.
+
+    - Can also right click any prefix for the same options.
+    - Note: When a codec or winetricks is installed it cannot be removed, will need to make a new prefix.
+
+3. **Games tab**: List and run games
+    - **Add game**: Opens sidebar to fill info to add a game
+        - **Name**: name or whatever indicative of the game. Mandatory.
+        - **Path**: path to the .exe of the game. click the three dots to open file system picker. Mandatory.
+        - **Prefix**: Combo with all prefixes in the application, choose one. Mandatory.
+        - **VNDB**: the VNDB id for the game (v11,v12, etc). Will fetch the cover and display vndb/egs link at the top. Optional.
+        - **Gamescope**: Enable/disable gamescope and launch parameters, example: -W 3840 -H 2160 -f -r 60. Can be configured in settings to be filled automatically.
+        - **Environment Variables**: Enable/Disable them as they fit for your game. Mouse over them to show the exact command. Can be configured in settings to be filled automatically. There are a few common environment variables preloaded in the application, but can add more or remove them freely from settings tab.
+        - Some variables are exclusive to proton/wine, won't show if they don't apply.
+        - **Advanced settings**: Opens a dialog with extra options that are rarely used:
+            - Umu store and Umu ID fields when using a prefix with a proton runner in the game.
+            - Pre launch command: For linux pre launch commands like mangohud, gamemoderun, obs-gamecapture, etc.
+            - Arguments: For window games/application that take a parameter, example notepad.exe C:\test.txt to open text.txt directly.
+            - Pre launch script: bash script to be executed before the game. There is a "Wait for game to open" checkbox that detects the game window is open (It uses DesktopUtils, so if the game is running with wayland in a different desktop than KDE it won't work correctly, in this case add a sleep to your script).
+            - Post launch script: bash script to be executed when the game is detected to be closed. Do note that if the launcher is closed by this point it won't execute the script. In Gaming Mode this won't be executed if you force exit the game through Steam interface instead of closing the game naturally (Will try to fix at some point).
+            - Vndb release images: Search for a game in the vndb database, it will pull all images found in the game cover and releases. Can choose a vertical cover and a horizontal layout to be used with Steam shortcuts.
+            - SteamGridDB images: Search for a game name in the SteamGrid database, will fetch all grids and heroes images so can also select a vertical cover and horizontal layout from here. Requires your own api key https://www.steamgriddb.com/profile/preferences/api to be added in the settings tab.
+    - **Edit game**: Click one game from the list to show current data to edit. Same fields. Can also Start game from there.
+    - **Run in prefix**: Run a game in a prefix without adding an entry, maybe useful to run some installers quickly. Environment variables will be gotten from global ones at settings.
+    - **Search**: Filter games by name.
+    - **Sort By**: sort by name, prefix, last played, or total playtime.
+    - **Game list**
+        - Can double click an entry to instantly run the game.
+        - Can right click an entry to show some extra options as run game, browse files, show logs, duplicate, etc.
+        - Three colums:
+            <ul>
+                <li>Cover: if vndb id is filled it will show real cover, otherwise empty.</li>
+                <li>Name: Will show the name, with the prefix and path below. </li>
+                <li>Last played date and playtime count.</li>
+            </ul>
+        - Steam/desktop shortcut: Right click an entry to add. The application will be run headless without GUI in this mode. Timetracking will still work in the background if enabled. Do note that the exit script will only be executed if the game closes in a natural way when the application is running through shortcut. If you close it through steam interface it will forcefully close the launcher before the exit script is executed.
+        - Label: Can right click a game to create labels (Playing, Finished, etc) to group games in sections. Sections can be expaned or collapsed to hide all the games in one section. Can right click over the header of a section to delete it.
+        - Export and Import: from the sidebar or right clicking a game you can export the configuration of the game and prefix in a json file. It can be imported with the Import button at the botton next to add game.
+4. **Statistics tab**: If timetracking has been enabled when you run a game it will count your playtime. This tab shows some simple graphs by app or global based on your playtime.
+5. **Settings tab**
+    - Functional Settings:
+        - Font folder: Path to a folder with your fonts. This fonts can be symlinked to prefixes to reduce disk space.
+        - Gamescope: Enable gamescope and global parameters. When you add a game this setting will be automatically loaded, can be edited later per game as it fits better.
+        - Global Env Variables: Enable global environt variables checkboxes. When you add a game this setting will be automatically loaded, can be edited later per game as it fit. Will also be used when running a game in "Run in prefix".
+        - Manage Variables: To add and remove new environment variables, if you remove one variable from the application being used by a game it will be deleted from the game.
+    - Appearance Settings:
+        - Dark/Light mode.
+        - Ui scaling.
+    - Timetracker: Enable/disable it
+        - AFK Idle timer: timer to stop counting in case you go afk with the game focused. Requires [swayidle](https://github.com/swaywm/swayidle) to be installed.
+        - Periodic save interval: Save the session every X minutes in case of power shutdown or app crash.
+        - Autostart: Choose if start autotracking when the game opens or not. If not you can start tracking manually from the sidebar once the game is running.
+    - Texthooking: Enable/disable it
+        - Path: Select the .exe of your texthooker. Right click a running game "Open Texthooker" to run it targeted to the game.
+        - Textractor will automatically hook to the game with -pgame.exe, also tested Luna and Agent, both can hook through the program's interface. 
+        - Note that some hook codes behave differently through wine/proton and may crash the game.
+    - Directories: Modify paths of data folders for prefixes, runners, vndb covers and timetracker log files. Useful if you have low disk space in your main system drive. Restart the application after doing any changes here to fully reload the new paths.
+    - System info: List useful system info and gstreamer libraries I have found pretty useful to run videos in VNs with wow64 wine builds.
+
+Config and data stored at: **~/.local/share/lvnm/**
