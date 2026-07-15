@@ -21,3 +21,5 @@ You will need a Client ID and client Secret from your own Google Cloud project u
     - Name: LVNM Savedata Client.
 12. Save the Client ID and client Secret.
 13. Go back to the OAuth Consent Screen -> Audience and click "Publish App" to push it to "In Production". You do NOT need to complete the verification process. This prevents your login from expiring every 7 days. When logging in, simply click "Advanced" and proceed past the unverified app warning.
+
+Once done go back to LVNM and input the two clients in their fields in Settings, and click log in to complete the oauth2 login. Copy the URL that it gives into a browser, log in and input the code.
