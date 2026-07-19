@@ -7,6 +7,7 @@ Welcome to the linux-vn-manager-lvnm wiki!
     - Sub tab for wine runners, they are stored in **~/.local/share/lvnm/runners/wine/.** Can add normal amd64 and wow64 builds from Kron4ek github
     - Delete selected: Perma remove it from disk, there is a confirm window.
     - To the right of every runner there will be a list of prefixes currently using it.
+    - Folders location can be changed in Settings tab, in case for example Steam is not installed you will need to setup a new folder for proton runners.
  2. **Prefixex tab**: Make a prefix with the runners availables
     - To the right of every prefix there will be a list of games currently using it.
     - Buttons:
@@ -43,6 +44,8 @@ Welcome to the linux-vn-manager-lvnm wiki!
         - **Path**: path to the .exe of the game. click the three dots to open file system picker. Mandatory.
         - **Prefix**: Combo with all prefixes in the application, choose one. Mandatory.
         - **VNDB**: the VNDB id for the game (v11,v12, etc). Will fetch the cover and display vndb/egs link at the top. Optional.
+        - **Savedata**: Folder where the savedata folder for the game is located, this field will appear only if Savedata management is enabled.
+        - **Sync to Gdrive**: Checkbox to enable Gdrive sync for the game, this checkbox will only appear if connected to Gdrive.
         - **Gamescope**: Enable/disable gamescope and launch parameters, example: -W 3840 -H 2160 -f -r 60. Can be configured in settings to be filled automatically.
         - **Environment Variables**: Enable/Disable them as they fit for your game. Mouse over them to show the exact command. Can be configured in settings to be filled automatically. There are a few common environment variables preloaded in the application, but can add more or remove them freely from settings tab.
         - Some variables are exclusive to proton/wine, won't show if they don't apply.
@@ -53,7 +56,7 @@ Welcome to the linux-vn-manager-lvnm wiki!
             - Pre launch script: bash script to be executed before the game. There is a "Wait for game to open" checkbox that detects the game window is open (It uses DesktopUtils, so if the game is running with wayland in a different desktop than KDE it won't work correctly, in this case add a sleep to your script).
             - Post launch script: bash script to be executed when the game is detected to be closed. Do note that if the launcher is closed by this point it won't execute the script. In Gaming Mode this won't be executed if you force exit the game through Steam interface instead of closing the game naturally (Will try to fix at some point).
             - Vndb release images: Search for a game in the vndb database, it will pull all images found in the game cover and releases. Can choose a vertical cover and a horizontal layout to be used with Steam shortcuts.
-            - SteamGridDB images: Search for a game name in the SteamGrid database, will fetch all grids and heroes images so can also select a vertical cover and horizontal layout from here. Requires your own api key https://www.steamgriddb.com/profile/preferences/api to be added in the settings tab.
+            - SteamGridDB images: Search for a game name in the SteamGrid database, will fetch all grids and heroes images from their API, aswell as Steam's original assets, so can also select a vertical cover and horizontal layout from here. Requires your own api key https://www.steamgriddb.com/profile/preferences/api to be added in the settings tab.
     - **Edit game**: Click one game from the list to show current data to edit. Same fields. Can also Start game from there.
     - **Run in prefix**: Run a game in a prefix without adding an entry, maybe useful to run some installers quickly. Environment variables will be gotten from global ones at settings.
     - **Search**: Filter games by name.
@@ -77,6 +80,13 @@ Welcome to the linux-vn-manager-lvnm wiki!
         - Gamescope: Enable gamescope and global parameters. When you add a game this setting will be automatically loaded, can be edited later per game as it fits better.
         - Global Env Variables: Enable global environt variables checkboxes. When you add a game this setting will be automatically loaded, can be edited later per game as it fit. Will also be used when running a game in "Run in prefix".
         - Manage Variables: To add and remove new environment variables, if you remove one variable from the application being used by a game it will be deleted from the game.
+        - SteamGridDB API Key: Put here your api key to be able to fetch images from SteamGrid database in advanced settings.
+        - Logs: 
+          - Log Level: Debug, info, error.
+          - Write logging to file: Will also write the terminal log output to a file: ~/.local/share/lvnm/timetracker_test.log. It will reset the content with every application launch.
+          - Show Wine logs in application logs: Will also append all logs from wine into the terminal and file if enabled. You can always right click -> show logs in a running game to see its Wine logs.
+          
+          Generally I recommend to leave logging to file disabled. If you face any bugs with the application set Debug log level and write to file, if it's related to running a game with Wine/Proton also enable the third checkbox. Append the log file to the issue.
     - Appearance Settings:
         - Dark/Light mode.
         - Ui scaling.
@@ -84,11 +94,21 @@ Welcome to the linux-vn-manager-lvnm wiki!
         - AFK Idle timer: timer to stop counting in case you go afk with the game focused. Requires [swayidle](https://github.com/swaywm/swayidle) to be installed.
         - Periodic save interval: Save the session every X minutes in case of power shutdown or app crash.
         - Autostart: Choose if start autotracking when the game opens or not. If not you can start tracking manually from the sidebar once the game is running.
+        - Gdrive Sync: If logged in to Gdrive you will see this option to also sync your tracking files with their current playtime between devices.
+    - Savedata Management:
+        - Enable: Enables all savedata and GDrive sync options. The other options can be checked individually. Disabling it disables all options even if they are checked.
+        - Auto detect save: Will try to automatically find the savedata folder after closing a game with a bunch of hardcoded paths and the current Game Name. If it doesn' detect you will need to input the savedata field manually. (Note: For games already synced in GDrive it will fetch the savedata path from there instead)
+        - Manage Savedata: Opens a dialog with all games, can quickly set savedata paths and enable Gdrive per game. Can also copy saves from one prefix to another prefix (Only if the savedata path is inside the current prefix)
+        - Google Drive Options:
+            - Automatically Enable: Enables Gdrive Sync for all new games automatically, can still disable it for individual games. I recommend to leave it on to never forget to sync from Gdrive and create new saves potentially giving conflicts
+            - Gdrive client ID and secret: Your keys from your Google Cloud Project: https://github.com/uunniiblog/linux-vn-manager-lvnm/wiki/Google-Drive-Cloud-Project-Setup
+            - Gdrive Account: Log in/Log out and current status. To log in your will need to open the page in the popup and introduce the code, then log in with the same email where you configured the project.
     - Texthooking: Enable/disable it
         - Path: Select the .exe of your texthooker. Right click a running game "Open Texthooker" to run it targeted to the game.
         - Textractor will automatically hook to the game with -pgame.exe, also tested Luna and Agent, both can hook through the program's interface. 
         - Note that some hook codes behave differently through wine/proton and may crash the game.
     - Directories: Modify paths of data folders for prefixes, runners, vndb covers and timetracker log files. Useful if you have low disk space in your main system drive. Restart the application after doing any changes here to fully reload the new paths.
     - System info: List useful system info and gstreamer libraries I have found pretty useful to run videos in VNs with wow64 wine builds.
+    - About: Current version and links of interest.
 
 Config and data stored at: **~/.local/share/lvnm/**
