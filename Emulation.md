@@ -4,3 +4,6 @@ RPCS3
 - Game path select the eboot bin file, example: `/home/deck/games/BLJM61043/PS3_GAME/USRDIR/EBOOT.BIN`
 - RPCS3 also supports by game id: `%RPCS3_GAMEID%:BLJM61043`, additionally also putting `BLJM61043` will work as LVNM will add the rest before launching the game.
 - Automatically applies --no-gui to skip the launcher and go straight to the game.
+
+<img width="308" height="445" alt="image" src="https://github.com/user-attachments/assets/6a797ef7-8631-42c5-88a3-a9027d4ddad2" />
+<img width="308" height="445" alt="image" src="https://github.com/user-attachments/assets/0d2938b4-c138-4a4d-95fd-ffe310bc2d85" />
