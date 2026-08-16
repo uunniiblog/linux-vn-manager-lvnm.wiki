@@ -1,6 +1,12 @@
 ## WIP
 
-RPCS3
+Configure the path to each emulators or the program launch command if its installed:
+
+<img width="1083" height="314" alt="image" src="https://github.com/user-attachments/assets/bafd2c65-5350-4217-81cb-a1d210ae6446" />
+
+Then select the platform as prefix when adding the game in the sidebar.
+
+## RPCS3
 - Game path select the eboot bin file, example: `/home/deck/games/BLJM61043/PS3_GAME/USRDIR/EBOOT.BIN`
 - RPCS3 also supports by game id: `%RPCS3_GAMEID%:BLJM61043`, additionally also putting `BLJM61043` will work as LVNM will add the rest before launching the game.
 - Automatically applies --no-gui to skip the launcher and go straight to the game.
