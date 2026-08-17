@@ -1,5 +1,3 @@
-## WIP
-
 Configure the path to each emulators or the program launch command if its installed:
 
 <img width="1083" height="314" alt="image" src="https://github.com/user-attachments/assets/bafd2c65-5350-4217-81cb-a1d210ae6446" />
@@ -7,6 +5,12 @@ Configure the path to each emulators or the program launch command if its instal
 Then select the platform as prefix when adding the game in the sidebar.
 
 Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators.
+
+Google cloud sync also works, however you will have to manually select the savedata path for memory cards or specific game, example: /home/deck/.config/PCSX2/memcards/ or /home/deck/.config/rpcs3/dev_hdd0/home/00000001/savedata/NPJB00380-SAVE/. No automatic savedata detection for now.
+
+Normal logic to open the games is emulator.appimage /path/to/game.iso which works with all emulators tested, if some emulator doesn't work feel free to open an issue and I'll manually patch it if possible.
+
+Platforms added: PSX,PS2,PSP,PS3,Switch. If someone wants a new platform feel free open a PR or issue and I'll add it.
 
 Emulators tested:
 
@@ -25,3 +29,6 @@ Emulators tested:
 ## PCSX2
 - Game path select the iso of the game.
 - Useful arguments you may want to use once the emulator is set up: -fastboot -batch -nogui
+
+## PPSSPP
+- Game path select the iso of the game.
