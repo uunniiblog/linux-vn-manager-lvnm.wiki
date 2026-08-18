@@ -4,7 +4,9 @@ Configure the path to each emulators or the program launch command if its instal
 
 Then select the platform as prefix when adding the game in the sidebar.
 
-Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators. In the same way linux-rt-upscaler can also work if you launch the emulator as xwayland with the env var.
+Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators. The log filename is stored by platform + game name, so for multiple discs either use the same name changing the iso path to the new disc if you want to keep the playtime between all discs, or make a new entry with different name if you want the playtime separated by disc.
+
+In the same way linux-rt-upscaler can also work if you launch the emulator as xwayland with the env var QT_QPA_PLATFORM=xcb.
 
 Google cloud sync also works, however you will have to manually select the savedata path for memory cards or specific game, example: /home/deck/.config/PCSX2/memcards/ or /home/deck/.config/rpcs3/dev_hdd0/home/00000001/savedata/NPJB00380-SAVE/. No automatic savedata detection for now.
 
