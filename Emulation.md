@@ -4,13 +4,13 @@ Configure the path to each emulators or the program launch command if its instal
 
 Then select the platform as prefix when adding the game in the sidebar.
 
-Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators.
+Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators. In the same way linux-rt-upscaler can also work if you launch the emulator as xwayland with the env var.
 
 Google cloud sync also works, however you will have to manually select the savedata path for memory cards or specific game, example: /home/deck/.config/PCSX2/memcards/ or /home/deck/.config/rpcs3/dev_hdd0/home/00000001/savedata/NPJB00380-SAVE/. No automatic savedata detection for now.
 
 Normal logic to open the games is emulator.appimage /path/to/game.iso which works with all emulators tested, if some emulator doesn't work feel free to open an issue and I'll manually patch it if possible.
 
-Platforms added: PSX,PS2,PSP,PS3,Switch. If someone wants a new platform feel free open a PR or issue and I'll add it.
+Platforms added: PSX,PS2,PSP,PS3,Switch. If someone wants a new platform feel free open a PR (similar to this [commit](https://github.com/uunniiblog/linux-vn-manager-lvnm/commit/8ce5c97d5e5388dc5f08a0b8ce0758983956c268) or issue and I'll add it.
 
 Emulators tested:
 
