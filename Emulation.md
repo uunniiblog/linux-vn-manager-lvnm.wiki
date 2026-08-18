@@ -12,7 +12,7 @@ Google cloud sync also works, however you will have to manually select the saved
 
 Normal logic to open the games is emulator.appimage /path/to/game.iso which works with all emulators tested, if some emulator doesn't work feel free to open an issue and I'll manually patch it if possible.
 
-Platforms added: PSX,PS2,PSP,PS3,Switch. If someone wants a new platform feel free open a PR (similar to this [commit](https://github.com/uunniiblog/linux-vn-manager-lvnm/commit/8ce5c97d5e5388dc5f08a0b8ce0758983956c268) or issue and I'll add it.
+Platforms added: PSX,PS2,PSP,PS3,Switch. If someone wants a new platform feel free open a PR (similar to this [commit](https://github.com/uunniiblog/linux-vn-manager-lvnm/commit/8ce5c97d5e5388dc5f08a0b8ce0758983956c268)) or issue and I'll add it.
 
 Emulators tested:
 
