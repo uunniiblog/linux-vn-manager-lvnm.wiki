@@ -1,10 +1,10 @@
 Configure the path to each emulators or the program launch command if its installed:
 
-<img width="1083" height="314" alt="image" src="https://github.com/user-attachments/assets/bafd2c65-5350-4217-81cb-a1d210ae6446" />
+<img width="950" height="468" alt="2026-10-11_16-34-23" src="https://github.com/user-attachments/assets/24b04089-004e-41e1-a52a-f90b509500bb" />
 
 Then select the platform as prefix when adding the game in the sidebar.
 
-Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, so in desktops other than KDE it's not supported, as a workaround you can add the environment variable QT_QPA_PLATFORM=xcb it should work with most qt frontend emulators. The log filename is stored by platform + game name, so for multiple discs either use the same name changing the iso path to the new disc if you want to keep the playtime between all discs, or make a new entry with different name if you want the playtime separated by disc.
+Timetracking will still work with emulated games, but take into consideration that most emulators run with native wayland, you can add the environment variable QT_QPA_PLATFORM=xcb if you want to run it through xwayland it should work with most qt frontend emulators. The log filename is stored by platform + game name, so for multiple discs either use the same name changing the iso path to the new disc if you want to keep the playtime between all discs, or make a new entry with different name if you want the playtime separated by disc.
 
 In the same way linux-rt-upscaler can also work if you launch the emulator as xwayland with the env var QT_QPA_PLATFORM=xcb.
 
@@ -34,3 +34,17 @@ Emulators tested:
 
 ## PPSSPP
 - Game path select the iso of the game.
+
+## PC-98
+- Preinstalled in flatpak release.
+    - Outside of flatpak needs retroarch and the NP2kai core, can be downloaded from [Linux](https://buildbot.libretro.com/nightly/linux/x86_64/latest/np2kai_libretro.so.zip) or [Windows](https://buildbot.libretro.com/nightly/windows/x86_64/latest/np2kai_libretro.dll.zip) or compiled from https://github.com/AZO234/NP2kai. Configure the fields for windows/linux:
+        - Custom RetroArch: C:\...\retroarch.exe
+        - Custom NP2kai core: C:\...\np2kai_libretro.dll
+        - BIOS/font folder: C:\...\system\np2kai
+
+    - Existing `.cmd` files are passed directly to NP2kai, allowing manual media configuration for unusual games.
+    - Selecting the first floppy of a multidisk game automatically detects the other disks with the same name and creates a NP2kai `.cmd` file that mounts the complete set.
+    - `.m3u` playlists are read by LVNM and converted into a NP2kai `.cmd` file, since some games need several floppy images mounted at the same time instead of normal playlist disk swapping.
+    - Selecting a hard disk image automatically attaches an unambiguous CD image from the same folder. Selecting a CD image similarly looks for a companion hard disk or boot floppy set.
+    - Generated `.cmd` files are saved in `~/.local/share/lvnm/emulation/pc98/media/`. They contain absolute paths to the original game images and are recreated when needed; the original files are not modified.
+    - If several possible hard disks, CDs, or floppy sets are found, LVNM asks for a manually created `.cmd`. CD installation itself may still need to be completed interactively inside the emulated PC-98.
