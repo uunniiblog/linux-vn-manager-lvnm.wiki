@@ -50,7 +50,7 @@ List and run games
 
 ### Add game
 Opens sidebar to fill info to add a game
-* **Name**: name or whatever indicative of the game. Mandatory.
+* **Name**: name or whatever indicative of the game. Mandatory. Choose the autocomplete from VNDB, SGDB or none in Settings.
 * **Path**: path to the .exe or .iso of the game. Can click the three dots to open file system picker. Mandatory.
 * **Prefix**: Combo with all prefixes in the application, can also choose the platform in case of emulated games. Mandatory.
 * **VNDB**: the VNDB id for the game (v11,v12, etc). Will fetch the cover and display vndb/egs link at the top. Optional.
@@ -66,6 +66,8 @@ Opens sidebar to fill info to add a game
     * Arguments: For window games/application that take a parameter, example notepad.exe C:\test.txt to open text.txt directly.
     * Pre launch script: bash script to be executed before the game. There is a "Wait for game to open" checkbox that detects the game window is open (It uses DesktopUtils, so if the game is running with wayland in a different desktop than KDE it won't work correctly, in this case add a sleep to your script).
     * Post launch script: bash script to be executed when the game is detected to be closed. Do note that if the launcher is closed by this point it won't execute the script. In Gaming Mode this won't be executed if you force exit the game through Steam interface instead of closing the game naturally (Will try to fix at some point).
+    * Registry path: Configure the registry location for the game. Allows to automatically export it to another prefixes.
+    * Disable network: Launch the game without internet access. Requires flatpak or firejail installed system wide. 
     * Vndb release images: Search for a game in the vndb database, it will pull all images found in the game cover and releases. Can choose a vertical cover and a horizontal layout to be used with Steam shortcuts.
     * SteamGridDB images: Search for a game name in the SteamGrid database, will fetch all grids and heroes images from their API, aswell as Steam's original assets, so can also select a vertical cover and horizontal layout from here. Requires your own api key https://www.steamgriddb.com/profile/preferences/api to be added in the settings tab.
 
@@ -89,7 +91,7 @@ sort by name, prefix, last played, or total playtime.
     * Name: Will show the name, with the prefix and path below. 
     * Last played date and playtime count.
 * Steam/desktop shortcut: Right click an entry to add. The application will be run headless without GUI in this mode. Timetracking will still work in the background if enabled. Do note that the exit script and gdrive sync will only be executed if the game closes in a natural way when the application is running through shortcut. If you close it through steam interface it will forcefully close the launcher before the exit script is executed.
-* Label: Can right click a game to create labels (Playing, Finished, etc) to group games in sections. Sections can be expaned or collapsed to hide all the games in one section. Can right click over the header of a section to delete it.
+* Label: Can right click a game to create labels (Playing, Finished, etc) to group games in sections. Sections can be expaned or collapsed to hide all the games in one section. Can right click over the header of a section to delete it. Can sort labels by right clicking them.
 * Export and Import: from the sidebar or right clicking a game you can export the configuration of the game and prefix in a json file. It can be imported with the Import button at the botton next to add game.
 
 ## Statistics Tab
@@ -101,8 +103,9 @@ If timetracking has been enabled when you run a game it will count your playtime
 * Font folder: Path to a folder with your fonts. This fonts can be symlinked to prefixes to reduce disk space.
 * Gamescope: Enable gamescope and global parameters. When you add a game this setting will be automatically loaded, can be edited later per game as it fits better.
 * linux-rt-upscaler: Enable linux-rt-upscaler and global parameters. When you add a game this setting will be automatically loaded, can be edited later per game as it fits better.
-* Manage Variables: To add and remove new environment variables, if you remove one variable from the application being used by a game it will be deleted from the game. Can also enable it globally so new game entrys have this checked automatically, "Run in prefix" will also use global variables.
+* Manage Environment Variables: To add and remove new environment variables, if you remove one variable from the application being used by a game it will be deleted from the game. Can also enable it globally so new game entrys have this checked automatically, "Run in prefix" will also use global variables.
 * SteamGridDB API Key: Put here your api key to be able to fetch images from SteamGrid database in advanced settings.
+* Name autocomplete: Change the autocomplete from the sidebar behaviour for VNDB, SteamGridDB or none.
 * Logs: 
     * Log Level: Debug, info, error.
     * Write logging to file: Will also write the terminal log output to a file: ~/.local/share/lvnm/timetracker_test.log. It will reset the content with every application launch.
