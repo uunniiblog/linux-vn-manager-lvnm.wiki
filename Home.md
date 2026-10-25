@@ -66,8 +66,10 @@ Opens sidebar to fill info to add a game
     * Arguments: For window games/application that take a parameter, example notepad.exe C:\test.txt to open text.txt directly.
     * Pre launch script: bash script to be executed before the game. There is a "Wait for game to open" checkbox that detects the game window is open (It uses DesktopUtils, so if the game is running with wayland in a different desktop than KDE it won't work correctly, in this case add a sleep to your script).
     * Post launch script: bash script to be executed when the game is detected to be closed. Do note that if the launcher is closed by this point it won't execute the script. In Gaming Mode this won't be executed if you force exit the game through Steam interface instead of closing the game naturally (Will try to fix at some point).
+    * Time tracking auto start: Per game override for the global setting in timetracker settings. 
     * Registry path: Configure the registry location for the game. Allows to automatically export it to another prefixes.
     * Disable network: Launch the game without internet access. Requires flatpak or firejail installed system wide. 
+* **Manage images:**
     * Vndb release images: Search for a game in the vndb database, it will pull all images found in the game cover and releases. Can choose a vertical cover and a horizontal layout to be used with Steam shortcuts.
     * SteamGridDB images: Search for a game name in the SteamGrid database, will fetch all grids and heroes images from their API, aswell as Steam's original assets, so can also select a vertical cover and horizontal layout from here. Requires your own api key https://www.steamgriddb.com/profile/preferences/api to be added in the settings tab.
 
@@ -95,7 +97,7 @@ sort by name, prefix, last played, or total playtime.
 * Export and Import: from the sidebar or right clicking a game you can export the configuration of the game and prefix in a json file. It can be imported with the Import button at the botton next to add game.
 
 ## Statistics Tab
-If timetracking has been enabled when you run a game it will count your playtime. This tab shows some simple graphs by app or global based on your playtime.
+If timetracking has been enabled when you run a game it will count your playtime. This tab shows some simple graphs by app or global based on your playtime. There is also a tab to edit the log files directly.
 
 ## Settings Tab
 
